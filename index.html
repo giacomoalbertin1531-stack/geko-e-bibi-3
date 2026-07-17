@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giacomo & Bibi 🤍</title>
+    <style>
+        :root {
+            --bg-color: #f7f5f0;
+            --card-bg: #ffffff;
+            --primary-pink: #e8aeaf;
+            --primary-green: #a3b899;
+            --text-dark: #4a4a4a;
+            --text-light: #7c7c7c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e2e2;
+            border-radius: 8px;
+            background-color: #fafafa;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            resize: none;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        textarea:focus, input:focus, select:focus {
+            border-color: var(--primary-pink);
+        }
+
+        button, .btn-link {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        button:active, .btn-link:active {
+            opacity: 0.8;
+        }
+
+        .btn-pink { background-color: var(--primary-pink); color: white; }
+        .btn-green { background-color: var(--primary-green); color: white; }
+        .btn-call { background-color: #dedede; color: var(--text-dark); font-weight: 600; }
+
+        /* Stile per il selettore utente iniziale */
+        .user-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .user-selector label {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #e2e2e2;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #fafafa;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .user-selector input[type="radio"] {
+            display: none;
+        }
+        .user-selector input[type="radio"]:checked + label {
+            background-color: var(--primary-pink);
+            color: white;
+            border-color: var(--primary-pink);
+        }
+
+        #board-messages {
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sticky-note {
+            background-color: #fffdf6;
+            border-left: 4px solid var(--primary-pink);
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .sticky-note .time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Giacomo & Bibi 🤍</h1>
+        <p>Il nostro spazio privato</p>
+    </header>
+
+    <div class="container">
+
+        <!-- CONFIGURAZIONE CHI SEI -->
+        <div class="card">
+            <h2>👤 Chi sta usando la bacheca?</h2>
+            <div class="user-selector">
+                <input type="radio" id="user-me" name="active-user" value="me" checked onchange="updateUserContext()">
+                <label for="user-me">Giacomo</label>
+
+                <input type="radio" id="user-her" name="active-user" value="her" onchange="updateUserContext()">
+                <label for="user-her">Bibi</label>
+            </div>
+        </div>
+
+        <!-- 1. CHIAMAMI SUBITO -->
+        <div class="card">
+            <h2>📞 Ho voglia di sentirti</h2>
+            <a id="call-btn" href="tel:+393295994254" class="btn-link btn-call">Chiama subito</a>
+        </div>
+
+        <!-- 2. INVIA UN PENSIERO -->
+        <div class="card">
+            <h2>💌 Ti sto pensando</h2>
+            <textarea id="thought-text" rows="3" placeholder="Scrivi qualcosa di dolce..."></textarea>
+            <button class="btn-pink" onclick="sendThought()">Lascia sulla bacheca</button>
+            
+            <div id="board-messages" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- 3. PROPONI UN APPUNTAMENTO -->
+        <div class="card">
+            <h2>📅 Proponi un appuntamento</h2>
+            
+            <label style="font-size: 0.85rem; color: var(--text-light);">Cosa facciamo?</label>
+            <select id="date-activity">
+                <option value="Cena romantica 🍕">Cena insieme</option>
+                <option value="Cinema e pop-corn 🍿">Cinema</option>
+                <option value="Passeggiata rilassante 🌲">Passeggiata</option>
+                <option value="Serata divano e serie TV 🎬">Serata Divano</option>
+            </select>
+
+            <label style="font-size: 0.85rem; color: var(--text-light);">Quando?</label>
+            <input type="datetime-local" id="date-time">
+
+            <button class="btn-green" onclick="proposeDate()">Invia proposta su WhatsApp</button>
+        </div>
+
+    </div>
+
+    <script>
+        // DATI CONFIGURATI DIRETTAMENTE CON I VOSTRI DATI
+        const info = {
+            mioNumero: "3931503001",
+            suoNumero: "3295994254",
+            mioNome: "Giacomo",
+            suoNome: "Bibi"
+        };
+
+        // Aggiorna dinamicamente i collegamenti in base a chi seleziona il bottone
+        function updateUserContext() {
+            const isMe = document.getElementById('user-me').checked;
+            const callBtn = document.getElementById('call-btn');
+            
+            if (isMe) {
+                // Giacomo sta usando l'app -> Chiama Bibi
+                callBtn.href = `tel:+39${info.suoNumero}`;
+                callBtn.textContent = `Chiama ${info.suoNome}`;
+            } else {
+                // Bibi sta usando l'app -> Chiama Giacomo
+                callBtn.href = `tel:+39${info.mioNumero}`;
+                callBtn.textContent = `Chiama ${info.mioNome}`;
+            }
+        }
+
+        function sendThought() {
+            const txt = document.getElementById('thought-text').value;
+            if(!txt.trim()) return;
+
+            const isMe = document.getElementById('user-me').checked;
+            const mittente = isMe ? info.mioNome : info.suoNome;
+
+            const board = document.getElementById('board-messages');
+            const now = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            const note = document.createElement('div');
+            note.className = 'sticky-note';
+            note.innerHTML = `<div><strong>${mittente}:</strong> ${txt}</div><div class="time">Alle ${now}</div>`;
+            
+            board.insertBefore(note, board.firstChild);
+            document.getElementById('thought-text').value = '';
+        }
+
+        function proposeDate() {
+            const activity = document.getElementById('date-activity').value;
+            const dateTimeInput = document.getElementById('date-time').value;
+            
+            if(!dateTimeInput) {
+                alert("Scegli prima una data e un orario!");
+                return;
+            }
+
+            const isMe = document.getElementById('user-me').checked;
+            const destinazioneNumero = isMe ? "39" + info.suoNumero : "39" + info.mioNumero;
+            const firma = isMe ? info.mioNome : info.suoNome;
+
+            const dateObj = new Date(dateTimeInput);
+            const dataFormattata = dateObj.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + " alle " + dateObj.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+
+            const testoMessaggio = `Ehi! Ti va se facciamo questo? \n✨ *${activity}* \n📅 *${dataFormattata}* \n\nCon amore, ${firma} ❤️`;
+            
+            const urlWhatsApp = `https://wa.me/${destinazioneNumero}?text=${encodeURIComponent(testoMessaggio)}`;
+            window.open(urlWhatsApp, '_blank');
+        }
+
+        // Esegui al caricamento iniziale della pagina
+        updateUserContext();
+    </script>
+</body>
+</html>

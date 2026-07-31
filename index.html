@@ -9,53 +9,181 @@
         :root {
             --bg-color: #fcf6f5;
             --primary-red: #ea2e64;
+            --primary-pink: #fbe6ec;
             --text-dark: #202020;
             --text-gray: #7d7d7d;
             --card-bg: #ffffff;
+            
             --title-font: 'DM Serif Display', serif;
             --body-font: 'Inter', sans-serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--body-font); }
-        body { background-color: var(--bg-color); color: var(--text-dark); padding: 20px; padding-bottom: 60px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--body-font);
+        }
 
-        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-        .header-left { display: flex; align-items: center; gap: 12px; }
-        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding: 20px;
+            padding-bottom: 60px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
         .profile-circle {
-            width: 44px; height: 44px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            overflow: hidden; border: 2px solid #f7e0e4;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #f7e0e4;
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .profile-circle img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain;
+            transform: scale(1.4);
+            transform-origin: center center;
+        }
+
+        .profile-text h1 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .profile-text p {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .user-selector {
+            display: flex;
+            background: #eee;
+            padding: 4px;
+            border-radius: 20px;
+            gap: 4px;
+        }
+
+        .user-btn {
+            border: none;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-gray);
+            transition: all 0.2s;
+        }
+
+        .user-btn.active {
+            background: var(--card-bg);
+            color: var(--primary-red);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .title-section {
+            margin-bottom: 35px;
+        }
+
+        .title-section h2 {
+            font-family: var(--title-font);
+            font-size: 2.8rem;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--primary-red);
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 20px;
+            border: 1px solid #f2f2f2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+
+        .card-tag {
+            color: var(--primary-red);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: var(--title-font);
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+        }
+
+        textarea, input[type="text"], input[type="date"] {
+            width: 100%;
+            border: 1px solid #eee;
+            background-color: #fafafa;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus, input[type="text"]:focus, input[type="date"]:focus {
+            border-color: var(--primary-red);
             background-color: #fff;
         }
-        .profile-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-        .profile-text h1 { font-size: 1.05rem; font-weight: 600; }
-        .profile-text p { font-size: 0.8rem; color: var(--text-gray); }
+        textarea {
+            min-height: 80px;
+        }
 
-        .user-selector { display: flex; background: #eee; padding: 4px; border-radius: 20px; gap: 4px; }
-        .user-btn { border: none; padding: 6px 14px; border-radius: 16px; font-size: 0.8rem; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-gray); transition: all 0.2s; }
-        .user-btn.active { background: var(--card-bg); color: var(--primary-red); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
 
-        .title-section { margin-bottom: 35px; }
-        .title-section h2 { font-family: var(--title-font); font-size: 2.8rem; line-height: 1.2; }
-        .highlight { color: var(--primary-red); font-style: italic; }
-
-        .card { background-color: var(--card-bg); border-radius: 24px; padding: 22px; margin-bottom: 20px; border: 1px solid #f2f2f2; box-shadow: 0 4px 12px rgba(0,0,0,0.01); }
-        .card-tag { color: var(--primary-red); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
-        .card h3 { font-family: var(--title-font); font-size: 1.5rem; margin-bottom: 6px; }
-        .card p { font-size: 0.85rem; color: var(--text-gray); margin-bottom: 16px; }
-
-        textarea, input[type="text"] { width: 100%; border: 1px solid #eee; background-color: #ffffff; border-radius: 12px; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 12px; outline: none; resize: none; min-height: 75px; }
-        
-        /* Griglia interna divisa a metà */
         .side-by-side {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
         }
 
-        /* I due sotto-riquadri grigi interni */
         .action-box {
             background-color: #f7f5f4;
             border: 1px solid #f0eae8;
@@ -73,25 +201,105 @@
             color: var(--text-dark);
         }
 
-        button.action-btn { width: 100%; border: none; border-radius: 12px; padding: 12px 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.2s; text-align: center; }
-        .btn-submit { background-color: var(--primary-red); color: white; }
-        .btn-photo { background-color: #0984e3; color: white; }
-        .btn-message { background-color: #e8e8e8; color: #333333; }
+        button.action-btn {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button.action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-red);
+            color: white;
+        }
+
+        .btn-photo {
+            background-color: #0984e3;
+            color: white;
+        }
+
+        .btn-message {
+            background-color: #f8a5c2;
+            color: #ffffff;
+        }
+
+        .btn-urgent {
+            background-color: #eb4d4b;
+            color: white;
+        }
+
+        /* Stili per Liste e Promemoria */
+        .list-container {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .list-item {
+            background: #fafafa;
+            border: 1px solid #eee;
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item-text {
+            font-size: 0.88rem;
+        }
+
+        .list-item-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-small {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-accept { background: #2ed573; color: white; }
+        .btn-delete { background: #ff4757; color: white; }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
         <div class="header-left">
             <div class="profile-circle">
-                <!-- Immagine aggiornata con link stabile -->
-                <img src="https://i.ibb.co/3ykCj0w8/828332f3-4c94-4c98-bc2d-cec414bd70f2.png" alt="Orsetti">
+                <img src="Progetto senza titolo (11).png" alt="Orsetti">
             </div>
             <div class="profile-text">
                 <h1>Geko e Bibi</h1>
                 <p>Il nostro piccolo spazio</p>
             </div>
         </div>
+        
         <div class="user-selector">
             <button id="btn-giacomo" class="user-btn active" onclick="setUser('Giacomo')">Giacomo</button>
             <button id="btn-bibi" class="user-btn" onclick="setUser('Bibi')">Bibi</button>
@@ -102,14 +310,27 @@
         <h2>Un posto per dirci "<span class="highlight">sono qui</span>", anche da lontano.</h2>
     </div>
 
-    <!-- Scheda principale "Ti ho pensata" con dentro le due opzioni affiancate -->
+    <!-- Scheda Promemoria Condivisi -->
+    <div class="card">
+        <span class="card-tag">Da non dimenticare</span>
+        <h3>Promemoria del sito</h3>
+        <p>Aggiungi promemoria che resteranno salvati direttamente qui.</p>
+        
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="promemoria-testo" placeholder="Es. Comprare i biglietti per la mostra..." style="margin-bottom:0;">
+            <button class="action-btn btn-submit" style="width: auto; padding: 0 20px;" onclick="aggiungiPromemoria()">Aggiungi</button>
+        </div>
+
+        <div id="lista-promemoria" class="list-container"></div>
+    </div>
+
+    <!-- Scheda I Nostri Momenti -->
     <div class="card">
         <span class="card-tag">I nostri momenti</span>
         <h3 id="main-title">Ti ho pensata</h3>
         <p>Un piccolo segnale o una foto che arriva dritto al cuore.</p>
         
         <div class="side-by-side">
-            <!-- Sotto-riquadro Sinistra: Pensiero -->
             <div class="action-box">
                 <h4 id="box-pensiero-title">Mandale un pensiero</h4>
                 <textarea id="pensiero-testo" placeholder="Aggiungi un pensiero..."></textarea>
@@ -118,7 +339,6 @@
                 </button>
             </div>
 
-            <!-- Sotto-riquadro Destra: Foto -->
             <div class="action-box">
                 <h4 id="box-foto-title">Mandale una foto</h4>
                 <textarea id="foto-testo" placeholder="Didascalia foto..."></textarea>
@@ -129,34 +349,76 @@
         </div>
     </div>
 
-    <!-- Scheda 2: Voglia di... -->
+    <!-- Scheda Ho Voglia di... -->
     <div class="card">
         <span class="card-tag">Desideri</span>
         <h3 id="voglia-titolo">Ho voglia di...</h3>
-        <p>Condividi una tua voglia improvvisa.</p>
-        <input type="text" id="voglia-testo" placeholder="Esempio: patatine fritte 🍟">
-        <button class="action-btn btn-submit" style="background-color: #6c5ce7; padding: 14px;" onclick="inviaVoglia()">
+        <p>Condividi una tua voglia improvvisa, una coccola o un vizio.</p>
+        
+        <input type="text" id="voglia-testo" placeholder="Esempio: un abbraccio forte, patatine fritte 🍟...">
+        
+        <button class="action-btn btn-submit" style="background-color: #6c5ce7;" onclick="inviaVoglia()">
             <span id="voglia-btn-testo">Condividi con Bibi</span>
         </button>
     </div>
 
-    <!-- Scheda 3: Chiamata -->
+    <!-- Scheda Chiamate Differenziate -->
     <div class="card">
         <span class="card-tag">Sintonia</span>
-        <h3>Ho voglia di sentirti</h3>
-        <p>Invia un piccolo promemoria per farti squillare il telefono.</p>
-        <button class="action-btn btn-message" style="padding: 14px;" onclick="inviaRichiestaChiamata()">
-            <span id="chiamata-btn-testo">Dillo a Bibi</span>
+        <h3>Chiamate & Voce</h3>
+        <p>Scegli il tipo di chiamata in base a come ti senti.</p>
+        
+        <div class="side-by-side">
+            <button class="action-btn btn-message" onclick="inviaChiamata('voglia')">
+                📞 Ho voglia di sentirti 🥰
+            </button>
+            <button class="action-btn btn-urgent" onclick="inviaChiamata('bisogno')">
+                🚨 Ho BISOGNO di sentirti 🥺
+            </button>
+        </div>
+    </div>
+
+    <!-- Scheda Proposta Attività e Archivio -->
+    <div class="card">
+        <span class="card-tag">Prossimo incontro</span>
+        <h3>Proponi e Pianifica</h3>
+        <p>Pianifica un momento speciale. Le proposte approvate finiranno nell'archivio.</p>
+        
+        <div class="form-row">
+            <input type="text" id="attivita-libera" placeholder="Cosa facciamo?">
+            <input type="date" id="attivita-data">
+        </div>
+        
+        <button class="action-btn btn-submit" style="background-color: #202020;" onclick="proponiAttivita()">
+            Proponi appuntamento
         </button>
+
+        <h4 style="margin-top: 20px; font-size: 0.9rem;">In attesa di conferma:</h4>
+        <div id="lista-proposte" class="list-container"></div>
+
+        <h4 style="margin-top: 20px; font-size: 0.9rem; color: #2ed573;">Archivio Attività Confermate:</h4>
+        <div id="lista-archivio" class="list-container"></div>
     </div>
 
     <script>
         let currentUser = 'Giacomo';
+        
         const numeroBibi = "+393295994254"; 
         const numeroGiacomo = "+393931503001";
 
+        // Inizializzazione dati salvati nel browser
+        let promemoria = JSON.parse(localStorage.getItem('promemoria')) || [];
+        let proposte = JSON.parse(localStorage.getItem('proposte')) || [];
+        let archivio = JSON.parse(localStorage.getItem('archivio')) || [];
+
+        window.onload = function() {
+            renderPromemoria();
+            renderAttivita();
+        };
+
         function setUser(user) {
             currentUser = user;
+            
             document.getElementById('btn-giacomo').classList.toggle('active', user === 'Giacomo');
             document.getElementById('btn-bibi').classList.toggle('active', user === 'Bibi');
             
@@ -167,7 +429,6 @@
                 document.getElementById('pensiero-btn-testo').innerText = "Invia pensiero";
                 document.getElementById('foto-btn-testo').innerText = "Apri chat e manda foto";
                 document.getElementById('voglia-btn-testo').innerText = "Condividi con Bibi";
-                document.getElementById('chiamata-btn-testo').innerText = "Dillo a Bibi";
             } else {
                 document.getElementById('main-title').innerText = "Ti ho pensato";
                 document.getElementById('box-pensiero-title').innerText = "Mandagli un pensiero";
@@ -175,14 +436,170 @@
                 document.getElementById('pensiero-btn-testo').innerText = "Invia pensiero";
                 document.getElementById('foto-btn-testo').innerText = "Apri chat e manda foto";
                 document.getElementById('voglia-btn-testo').innerText = "Condividi con Giacomo";
-                document.getElementById('chiamata-btn-testo').innerText = "Dillo a Giacomo";
             }
         }
 
+        /* --- Gestione Promemoria --- */
+        function aggiungiPromemoria() {
+            const testo = document.getElementById('promemoria-testo').value.trim();
+            if(!testo) return;
+
+            promemoria.push({ id: Date.now(), testo: testo });
+            localStorage.setItem('promemoria', JSON.stringify(promemoria));
+            document.getElementById('promemoria-testo').value = '';
+            renderPromemoria();
+        }
+
+        function eliminaPromemoria(id) {
+            promemoria = promemoria.filter(p => p.id !== id);
+            localStorage.setItem('promemoria', JSON.stringify(promemoria));
+            renderPromemoria();
+        }
+
+        function renderPromemoria() {
+            const container = document.getElementById('lista-promemoria');
+            container.innerHTML = promemoria.length === 0 ? '<p style="font-size:0.8rem; color:var(--text-gray);">Nessun promemoria presente.</p>' : '';
+
+            promemoria.forEach(p => {
+                container.innerHTML += `
+                    <div class="list-item">
+                        <span class="list-item-text">📌 ${p.testo}</span>
+                        <button class="btn-small btn-delete" onclick="eliminaPromemoria(${p.id})">Rimuovi</button>
+                    </div>
+                `;
+            });
+        }
+
+        /* --- Gestione Chiamate Differenziate --- */
+        function inviaChiamata(tipo) {
+            let messaggio = "";
+            const targetNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
+
+            if (tipo === 'voglia') {
+                messaggio = currentUser === 'Giacomo' 
+                    ? "Ho proprio voglia di sentire la tua voce! Quando puoi, mi fai un fischio? 🥰"
+                    : "Ho proprio voglia di sentire la tua voce! Quando puoi, mi fai un fischio? 🥰";
+            } else {
+                messaggio = currentUser === 'Giacomo'
+                    ? "🚨 Ho BISOGNO di sentirti... appena vedi questo messaggio chiamami per favore! 🥺"
+                    : "🚨 Ho BISOGNO di sentirti... appena vedi questo messaggio chiamami per favore! 🥺";
+            }
+
+            window.open(`https://wa.me/${targetNum}?text=${encodeURIComponent(messaggio)}`, '_blank');
+        }
+
+        /* --- Gestione Attività e Archivio --- */
+        function proponiAttivita() {
+            const attivita = document.getElementById('attivita-libera').value.trim();
+            const dataInput = document.getElementById('attivita-data').value;
+            
+            if (!attivita) {
+                alert("Scrivi prima l'attività!");
+                return;
+            }
+
+            let dataFormattata = "Data da destinarsi";
+            if (dataInput) {
+                const dataObj = new Date(dataInput);
+                dataFormattata = dataObj.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+            }
+
+            const nuovaProposta = {
+                id: Date.now(),
+                titolo: attivita,
+                data: dataFormattata,
+                propostoDa: currentUser
+            };
+
+            proposte.push(nuovaProposta);
+            localStorage.setItem('proposte', JSON.stringify(proposte));
+
+            // Invia Notifica WhatsApp
+            const mittente = currentUser;
+            const destinatarioNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
+            const messaggio = `✨ *Nuova Proposta* da ${mittente}:\nChe ne dici di: "${attivita}" (${dataFormattata})? 🥰`;
+            
+            window.open(`https://wa.me/${destinatarioNum}?text=${encodeURIComponent(messaggio)}`, '_blank');
+
+            document.getElementById('attivita-libera').value = '';
+            document.getElementById('attivita-data').value = '';
+            renderAttivita();
+        }
+
+        function confermaAttivita(id) {
+            const prop = proposte.find(p => p.id === id);
+            if (!prop) return;
+
+            archivio.push(prop);
+            proposte = proposte.filter(p => p.id !== id);
+
+            localStorage.setItem('proposte', JSON.stringify(proposte));
+            localStorage.setItem('archivio', JSON.stringify(archivio));
+
+            // Avviso WhatsApp di conferma
+            const destinatarioNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
+            const messaggio = `✅ *Proposta Accettata!* \nNon vedo l'ora di fare "${prop.titolo}" (${prop.data})! ❤️`;
+            window.open(`https://wa.me/${destinatarioNum}?text=${encodeURIComponent(messaggio)}`, '_blank');
+
+            renderAttivita();
+        }
+
+        function cancellaAttivita(id, eInArchivio = false) {
+            if(eInArchivio) {
+                archivio = archivio.filter(a => a.id !== id);
+                localStorage.setItem('archivio', JSON.stringify(archivio));
+            } else {
+                proposte = proposte.filter(p => p.id !== id);
+                localStorage.setItem('proposte', JSON.stringify(proposte));
+            }
+            renderAttivita();
+        }
+
+        function renderAttivita() {
+            const containerProposte = document.getElementById('lista-proposte');
+            const containerArchivio = document.getElementById('lista-archivio');
+
+            containerProposte.innerHTML = proposte.length === 0 ? '<p style="font-size:0.8rem; color:var(--text-gray);">Nessuna proposta in sospeso.</p>' : '';
+            containerArchivio.innerHTML = archivio.length === 0 ? '<p style="font-size:0.8rem; color:var(--text-gray);">Nessuna attività ancora archiviata.</p>' : '';
+
+            proposte.forEach(p => {
+                containerProposte.innerHTML += `
+                    <div class="list-item">
+                        <div>
+                            <div class="list-item-text"><strong>${p.titolo}</strong></div>
+                            <div class="list-item-subtitle">📅 ${p.data} — Proposto da ${p.propostoDa}</div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-small btn-accept" onclick="confermaAttivita(${p.id})">Accetta</button>
+                            <button class="btn-small btn-delete" onclick="cancellaAttivita(${p.id})">❌</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            archivio.forEach(a => {
+                containerArchivio.innerHTML += `
+                    <div class="list-item" style="border-left: 4px solid #2ed573;">
+                        <div>
+                            <div class="list-item-text"><strong>${a.titolo}</strong></div>
+                            <div class="list-item-subtitle">📅 ${a.data}</div>
+                        </div>
+                        <button class="btn-small btn-delete" onclick="cancellaAttivita(${a.id}, true)">Rimuovi</button>
+                    </div>
+                `;
+            });
+        }
+
+        /* --- Funzioni preesistenti --- */
         function inviaPensiero() {
             const testo = document.getElementById('pensiero-testo').value.trim();
-            const msg = currentUser === 'Giacomo' ? (testo ? `Giacomo dice: "${testo}" 🧡` : "Ti sto pensando forte! 🧡") : (testo ? `Bibi dice: "${testo}" 🤍` : "Ti sto pensando forte! 🤍");
-            window.open(`https://wa.me/${currentUser === 'Giacomo' ? numeroBibi : numeroGiacomo}?text=${encodeURIComponent(msg)}`, '_blank');
+            let messaggio = currentUser === 'Giacomo' 
+                ? (testo ? `Un pensiero da Giacomo: "${testo}" 🧡` : "Ti sto pensando forte! 🧡")
+                : (testo ? `Un pensiero da Bibi: "${testo}" 🤍` : "Ti sto pensando forte! 🤍");
+            
+            const targetNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
+            window.open(`https://wa.me/${targetNum}?text=${encodeURIComponent(messaggio)}`, '_blank');
+            document.getElementById('pensiero-testo').value = '';
         }
 
         function inviaFoto() {
@@ -195,14 +612,17 @@
         }
 
         function inviaVoglia() {
-            const t = document.getElementById('voglia-testo').value.trim();
-            const msg = `🍟 *Ho voglia di...* \n${currentUser} ha voglia di: "${t}" ✨`;
-            window.open(`https://wa.me/${currentUser === 'Giacomo' ? numeroBibi : numeroGiacomo}?text=${encodeURIComponent(msg)}`, '_blank');
-        }
-
-        function inviaRichiestaChiamata() {
-            const msg = currentUser === 'Giacomo' ? "Il tuo bimbo avrebbe tanto bisogno di una chiamata 🥺" : "La tua bimba avrebbe tanto bisogno di una chiamata 🥺";
-            window.open(`https://wa.me/${currentUser === 'Giacomo' ? numeroBibi : numeroGiacomo}?text=${encodeURIComponent(msg)}`, '_blank');
+            const testo = document.getElementById('voglia-testo').value.trim();
+            if (!testo) {
+                alert("Scrivi qualcosa di cui hai voglia!");
+                return;
+            }
+            const mittente = currentUser;
+            const targetNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
+            const messaggio = `🍟 *Ho voglia di...* \n${mittente} ha voglia di: "${testo}" ✨`;
+            
+            window.open(`https://wa.me/${targetNum}?text=${encodeURIComponent(messaggio)}`, '_blank');
+            document.getElementById('voglia-testo').value = '';
         }
     </script>
 </body>

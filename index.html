@@ -240,7 +240,6 @@
             color: white;
         }
 
-        /* Stili per Liste e Promemoria */
         .list-container {
             margin-top: 15px;
             display: flex;
@@ -288,7 +287,6 @@
 </head>
 <body>
 
-    <!-- Header -->
     <header>
         <div class="header-left">
             <div class="profile-circle">
@@ -310,7 +308,7 @@
         <h2>Un posto per dirci "<span class="highlight">sono qui</span>", anche da lontano.</h2>
     </div>
 
-    <!-- Scheda Promemoria Condivisi -->
+    <!-- Promemoria -->
     <div class="card">
         <span class="card-tag">Da non dimenticare</span>
         <h3>Promemoria del sito</h3>
@@ -324,7 +322,7 @@
         <div id="lista-promemoria" class="list-container"></div>
     </div>
 
-    <!-- Scheda I Nostri Momenti -->
+    <!-- Momenti -->
     <div class="card">
         <span class="card-tag">I nostri momenti</span>
         <h3 id="main-title">Ti ho pensata</h3>
@@ -349,7 +347,7 @@
         </div>
     </div>
 
-    <!-- Scheda Ho Voglia di... -->
+    <!-- Desideri -->
     <div class="card">
         <span class="card-tag">Desideri</span>
         <h3 id="voglia-titolo">Ho voglia di...</h3>
@@ -362,7 +360,7 @@
         </button>
     </div>
 
-    <!-- Scheda Chiamate Differenziate -->
+    <!-- Chiamate -->
     <div class="card">
         <span class="card-tag">Sintonia</span>
         <h3>Chiamate & Voce</h3>
@@ -378,7 +376,7 @@
         </div>
     </div>
 
-    <!-- Scheda Proposta Attività e Archivio -->
+    <!-- Attività & Archivio -->
     <div class="card">
         <span class="card-tag">Prossimo incontro</span>
         <h3>Proponi e Pianifica</h3>
@@ -406,7 +404,6 @@
         const numeroBibi = "+393295994254"; 
         const numeroGiacomo = "+393931503001";
 
-        // Inizializzazione dati salvati nel browser
         let promemoria = JSON.parse(localStorage.getItem('promemoria')) || [];
         let proposte = JSON.parse(localStorage.getItem('proposte')) || [];
         let archivio = JSON.parse(localStorage.getItem('archivio')) || [];
@@ -439,7 +436,6 @@
             }
         }
 
-        /* --- Gestione Promemoria --- */
         function aggiungiPromemoria() {
             const testo = document.getElementById('promemoria-testo').value.trim();
             if(!testo) return;
@@ -470,7 +466,6 @@
             });
         }
 
-        /* --- Gestione Chiamate Differenziate --- */
         function inviaChiamata(tipo) {
             let messaggio = "";
             const targetNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
@@ -488,7 +483,6 @@
             window.open(`https://wa.me/${targetNum}?text=${encodeURIComponent(messaggio)}`, '_blank');
         }
 
-        /* --- Gestione Attività e Archivio --- */
         function proponiAttivita() {
             const attivita = document.getElementById('attivita-libera').value.trim();
             const dataInput = document.getElementById('attivita-data').value;
@@ -514,7 +508,6 @@
             proposte.push(nuovaProposta);
             localStorage.setItem('proposte', JSON.stringify(proposte));
 
-            // Invia Notifica WhatsApp
             const mittente = currentUser;
             const destinatarioNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
             const messaggio = `✨ *Nuova Proposta* da ${mittente}:\nChe ne dici di: "${attivita}" (${dataFormattata})? 🥰`;
@@ -536,7 +529,6 @@
             localStorage.setItem('proposte', JSON.stringify(proposte));
             localStorage.setItem('archivio', JSON.stringify(archivio));
 
-            // Avviso WhatsApp di conferma
             const destinatarioNum = (currentUser === 'Giacomo') ? numeroBibi : numeroGiacomo;
             const messaggio = `✅ *Proposta Accettata!* \nNon vedo l'ora di fare "${prop.titolo}" (${prop.data})! ❤️`;
             window.open(`https://wa.me/${destinatarioNum}?text=${encodeURIComponent(messaggio)}`, '_blank');
@@ -590,7 +582,6 @@
             });
         }
 
-        /* --- Funzioni preesistenti --- */
         function inviaPensiero() {
             const testo = document.getElementById('pensiero-testo').value.trim();
             let messaggio = currentUser === 'Giacomo' 
